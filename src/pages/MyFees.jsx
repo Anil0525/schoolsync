@@ -9,8 +9,8 @@ import { inr, METHOD_LABEL, STATUS, summarize, classLabel, receiptData } from '.
 import { downloadReceipt } from '../lib/receiptPdf.js'
 import { useI18n } from '../lib/i18n.jsx'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white'
-const btn = 'bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white'
+const btn = 'bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60'
 
 export default function MyFees() {
   const { profile } = useAuth()
@@ -62,7 +62,7 @@ export default function MyFees() {
           const rows = data.fees.filter((f) => f.student_id === kid.id).map((fee) => ({ kid, fee, ...summarize(fee, data.payments) }))
           const due = rows.reduce((s, r) => s + r.balance, 0)
           return (
-            <section key={kid.id} className="bg-white border border-line rounded-md p-5">
+            <section key={kid.id} className="bg-white border border-line rounded-2xl shadow-sm p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
                 <h2 className="font-display text-xl font-semibold">
                   {kid.full_name} <span className="text-sm text-muted font-sans">{classLabel(kid)}</span>
@@ -128,7 +128,7 @@ function PayModal({ row, onClose, onPaid }) {
 
   return (
     <Modal title={`Pay: ${row.fee.title}`} onClose={busy ? () => {} : onClose}>
-      <p className="border border-line rounded-md p-3 text-sm text-muted mb-4">
+      <p className="border border-line rounded-xl p-3 text-sm text-muted mb-4">
         Test mode. No real money is charged. This screen will be replaced by Razorpay checkout.
       </p>
       <form onSubmit={submit} className="space-y-4">

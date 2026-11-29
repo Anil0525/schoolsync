@@ -2,18 +2,32 @@
 
 @theme {
   --font-sans: "Hind Guntur", system-ui, sans-serif;
-  --font-display: "Source Serif 4", Georgia, serif;
-  --color-ink: #1d2a26;
-  --color-chalk: #f6f7f4;
-  --color-board: #1f4d3f;
-  --color-board-dark: #163a30;
-  --color-line: #d9ddd5;
-  --color-muted: #5f6d66;
-  --color-mark: #c9372c;
+  --font-display: "Baloo Tammudu 2", "Hind Guntur", system-ui, sans-serif;
+  /* main colours: board = royal blue, chalk = page background / text on blue */
+  --color-ink: #1c2243;
+  --color-chalk: #f3f6ff;
+  --color-board: #2f4bd8;
+  --color-board-dark: #2238b0;
+  --color-line: #dbe2f5;
+  --color-muted: #5a6388;
+  --color-mark: #d93a3a;
+  /* bright school colours, used for icon tiles, banners and highlights */
+  --color-sun: #ffc23d;
+  --color-coral: #ff7a59;
+  --color-mint: #1fb384;
+  --color-sky: #38b6f5;
+  --color-grape: #8a5cf6;
+  --color-pink: #f2619c;
 }
 
 body { @apply bg-chalk text-ink font-sans antialiased; }
-:focus-visible { outline: 2px solid var(--color-board); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* gentle float for the illustrations; switched off by the reduced-motion rule above */
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(14px); } }
+.drift { animation: drift 7s ease-in-out infinite alternate; }
 
 /* School notebook page: ruled lines with a red margin, used by the public website */
 .ruled {

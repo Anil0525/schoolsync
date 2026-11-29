@@ -28,7 +28,7 @@ export async function downloadCertificate(c, school) {
   const w = doc.internal.pageSize.getWidth()
   const h = doc.internal.pageSize.getHeight()
   const d = c.details || {}
-  doc.setDrawColor(31, 77, 63).setLineWidth(1).rect(8, 8, w - 16, h - 16)
+  doc.setDrawColor(47, 75, 216).setLineWidth(1).rect(8, 8, w - 16, h - 16)
   doc.setLineWidth(0.3).rect(11, 11, w - 22, h - 22)
 
   doc.setFontSize(22); put(doc, school || 'School', w / 2, 34, { align: 'center' }, 'bold')

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import Modal from './Modal.jsx'
 import { createUser, genPassword } from '../lib/adminApi.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const ROLE_LABEL = { teacher: 'Teacher', principal: 'Principal', accountant: 'Accountant', student: 'Student', parent: 'Parent' }
 const classLabel = (s) => `${s?.ss_sections?.ss_classes?.name || ''} ${s?.ss_sections?.name || ''}`.trim()
 
@@ -48,10 +48,10 @@ export default function CreateUserModal({ fixedRole, students = [], onClose, onD
     return (
       <Modal title="User created" onClose={() => { onDone(); onClose() }}>
         <p className="text-sm mb-3">Share these login details privately. The password is shown only now.</p>
-        <pre className="border border-line rounded-md p-3 text-sm bg-white whitespace-pre-wrap">{text}</pre>
+        <pre className="border border-line rounded-xl p-3 text-sm bg-white whitespace-pre-wrap">{text}</pre>
         <div className="flex gap-3 mt-4">
-          <button onClick={() => navigator.clipboard?.writeText(text)} className="border border-board text-board rounded-md px-4 py-2 text-sm">Copy</button>
-          <button onClick={() => { onDone(); onClose() }} className="bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm">Done</button>
+          <button onClick={() => navigator.clipboard?.writeText(text)} className="border border-board text-board rounded-xl px-4 py-2 text-sm">Copy</button>
+          <button onClick={() => { onDone(); onClose() }} className="bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm">Done</button>
         </div>
       </Modal>
     )
@@ -75,7 +75,7 @@ export default function CreateUserModal({ fixedRole, students = [], onClose, onD
         <label className="block text-sm">Password (min 8 characters)
           <div className="flex gap-2">
             <input required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
-            <button type="button" onClick={() => setPassword(genPassword())} className="border border-line rounded-md px-3 mt-1 text-sm whitespace-nowrap">New</button>
+            <button type="button" onClick={() => setPassword(genPassword())} className="border border-line rounded-xl px-3 mt-1 text-sm whitespace-nowrap">New</button>
           </div>
         </label>
 
@@ -93,7 +93,7 @@ export default function CreateUserModal({ fixedRole, students = [], onClose, onD
           <div className="text-sm">
             <p>Children of this parent (optional, can be changed later)</p>
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name or admission no" aria-label="Search students" className={input} />
-            <ul className="mt-2 max-h-40 overflow-y-auto border border-line rounded-md divide-y divide-line bg-white">
+            <ul className="mt-2 max-h-40 overflow-y-auto border border-line rounded-xl divide-y divide-line bg-white">
               {matches.map((s) => (
                 <li key={s.id}>
                   <label className="flex items-center gap-2 px-3 py-1.5">
@@ -110,7 +110,7 @@ export default function CreateUserModal({ fixedRole, students = [], onClose, onD
         )}
 
         {error && <p className="text-mark text-sm">{error}</p>}
-        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-md py-2.5 font-medium disabled:opacity-60">
+        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-xl py-2.5 font-medium disabled:opacity-60">
           {busy ? 'Creating…' : 'Create account'}
         </button>
       </form>

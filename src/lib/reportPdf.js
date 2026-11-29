@@ -6,7 +6,7 @@ function drawCard(doc, d) {
   const w = doc.internal.pageSize.getWidth()
   doc.setFontSize(20); put(doc, d.school || 'School', w / 2, 22, { align: 'center' }, 'bold')
   doc.setFontSize(13); put(doc, `Progress Report: ${d.exam}`, w / 2, 31, { align: 'center' }, 'bold')
-  doc.setDrawColor(31, 77, 63).setLineWidth(0.6).line(15, 35, w - 15, 35)
+  doc.setDrawColor(47, 75, 216).setLineWidth(0.6).line(15, 35, w - 15, 35)
 
   doc.setFontSize(11)
   put(doc, `Name: ${d.name}`, 15, 45)
@@ -20,7 +20,7 @@ function drawCard(doc, d) {
     body: d.rows.map((r) => [r.subject, r.marks === null ? 'AB' : String(r.marks), String(r.max)]),
     foot: [['Total', String(d.total), String(d.maxTotal)]],
     theme: 'grid',
-    headStyles: { fillColor: [31, 77, 63] },
+    headStyles: { fillColor: [47, 75, 216] },
     footStyles: { fillColor: [235, 238, 233], textColor: 20, fontStyle: 'bold' },
     styles: { fontSize: 11 },
     didParseCell: teluguCellHook,

@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { niceDate } from '../lib/dates.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const CATEGORIES = ['Circular', 'Forms', 'Syllabus', 'Timetable', 'Notice', 'Other']
 const AUDIENCES = [['all', 'Everyone'], ['staff', 'Staff only'], ['parents', 'Parents'], ['students', 'Students']]
 const MAX = 10 * 1024 * 1024
@@ -52,22 +52,22 @@ export default function Documents() {
     <Layout title="Documents">
       {error && <p className="text-mark text-sm mb-4">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 mb-5">
-        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('Category')} className="border border-line rounded-md px-3 py-2 bg-white">
+        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('Category')} className="border border-line rounded-xl px-3 py-2 bg-white">
           <option value="all">{t('All categories')}</option>
           {CATEGORIES.map((c) => <option key={c} value={c}>{t(c)}</option>)}
         </select>
-        {canManage && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium">{t('Upload document')}</button>}
+        {canManage && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium">{t('Upload document')}</button>}
       </div>
       {!docs && <p className="text-muted">{t('Loading…')}</p>}
       <ul className="space-y-3">
         {shown.map((d) => (
-          <li key={d.id} className="bg-white border border-line rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
+          <li key={d.id} className="bg-white border border-line rounded-2xl shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-medium">{d.title}</p>
               <p className="text-xs text-muted">{[t(d.category), d.file_name, d.file_size ? size(d.file_size) : '', niceDate(d.created_at.slice(0, 10)), canManage ? `${t('Visible to')}: ${t(audLabel[d.audience])}` : ''].filter(Boolean).join(' · ')}</p>
             </div>
             <div className="flex gap-3 text-sm">
-              <button onClick={() => download(d)} className="border border-board text-board rounded-md px-3 py-1.5">{t('Download')}</button>
+              <button onClick={() => download(d)} className="border border-board text-board rounded-xl px-3 py-1.5">{t('Download')}</button>
               {canManage && <button onClick={() => remove(d)} className="text-mark underline underline-offset-4 text-xs">{t('Delete')}</button>}
             </div>
           </li>
@@ -108,7 +108,7 @@ function UploadModal({ schoolId, onClose, onDone }) {
 
   return (
     <div className="fixed inset-0 bg-ink/40 flex items-start justify-center overflow-y-auto p-4 z-20" onClick={onClose}>
-      <div className="bg-chalk rounded-md w-full max-w-lg mt-10 p-6" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-chalk rounded-xl w-full max-w-lg mt-10 p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-xl font-semibold">{t('Upload document')}</h2>
           <button onClick={onClose} className="text-muted underline underline-offset-4 text-sm">{t('Close')}</button>
@@ -125,7 +125,7 @@ function UploadModal({ schoolId, onClose, onDone }) {
           </div>
           <label className="block text-sm">{t('File (max 10 MB)')}<input type="file" onChange={(e) => setFile(e.target.files?.[0] || null)} className={input} /></label>
           {error && <p className="text-mark text-sm">{error}</p>}
-          <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-md py-2.5 font-medium disabled:opacity-60">{busy ? t('Uploading…') : t('Upload document')}</button>
+          <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-xl py-2.5 font-medium disabled:opacity-60">{busy ? t('Uploading…') : t('Upload document')}</button>
         </form>
       </div>
     </div>

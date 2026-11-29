@@ -11,7 +11,7 @@ const INSTRUCTIONS = [
 
 function drawTicket(doc, d) {
   const w = doc.internal.pageSize.getWidth()
-  doc.setDrawColor(31, 77, 63).setLineWidth(0.8).rect(8, 8, w - 16, 150)
+  doc.setDrawColor(47, 75, 216).setLineWidth(0.8).rect(8, 8, w - 16, 150)
   doc.setFontSize(20); put(doc, d.school || 'School', w / 2, 22, { align: 'center' }, 'bold')
   doc.setFontSize(14); put(doc, 'HALL TICKET', w / 2, 31, { align: 'center' }, 'bold')
   doc.setFontSize(12); put(doc, d.exam, w / 2, 38, { align: 'center' })
@@ -28,7 +28,7 @@ function drawTicket(doc, d) {
     head: [['Date', 'Day', 'Subject', 'Time']],
     body: d.rows.map((r) => [r.date, r.day, r.subject, r.time]),
     theme: 'grid',
-    headStyles: { fillColor: [31, 77, 63] },
+    headStyles: { fillColor: [47, 75, 216] },
     styles: { fontSize: 10 },
     margin: { left: 15, right: 15 },
     didParseCell: teluguCellHook,

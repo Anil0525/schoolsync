@@ -69,7 +69,7 @@ export default function MyClasses() {
           const notMarked = total > 0 && c.marked === 0
           const partly = c.marked > 0 && c.marked < total
           return (
-            <li key={c.section.id} className="bg-white border border-line rounded-md p-5">
+            <li key={c.section.id} className="bg-white border border-line rounded-2xl shadow-sm p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-xl font-semibold">{label(c.section)}</h2>
@@ -85,9 +85,9 @@ export default function MyClasses() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Link to={`/attendance?section=${c.section.id}`} className="bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm">{t('Mark attendance')}</Link>
-                  <Link to="/marks" className="border border-board text-board rounded-md px-4 py-2 text-sm">{t('Enter marks')}</Link>
-                  <Link to="/homework" className="border border-board text-board rounded-md px-4 py-2 text-sm">{t('Homework')}</Link>
+                  <Link to={`/attendance?section=${c.section.id}`} className="bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm">{t('Mark attendance')}</Link>
+                  <Link to="/marks" className="border border-board text-board rounded-xl px-4 py-2 text-sm">{t('Enter marks')}</Link>
+                  <Link to="/homework" className="border border-board text-board rounded-xl px-4 py-2 text-sm">{t('Homework')}</Link>
                 </div>
               </div>
 
@@ -98,7 +98,7 @@ export default function MyClasses() {
                     {open === c.section.id ? t('Hide students') : t('Show students')}
                   </button>
                   {open === c.section.id && (
-                    <ul className="mt-3 border border-line rounded-md divide-y divide-line text-sm">
+                    <ul className="mt-3 border border-line rounded-xl divide-y divide-line text-sm">
                       {c.students.map((s) => (
                         <li key={s.id} className="px-3 py-2 flex items-center justify-between gap-3">
                           <span>{s.full_name} <span className="text-muted">({s.admission_no})</span></span>

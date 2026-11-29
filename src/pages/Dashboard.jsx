@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.jsx'
 import { useI18n } from '../lib/i18n.jsx'
-import LangToggle from '../components/LangToggle.jsx'
+import AppHeader from '../components/AppHeader.jsx'
+import { HeroScene } from '../components/Art.jsx'
+import { META, TONES, BAR, GROUP_ORDER, GROUP_TONE } from '../lib/moduleMeta.js'
 
 const MODULES = {
   admin: ['Overview', 'Students', 'Teachers', 'User accounts', 'Classes & sections', 'Attendance', 'Exams & subjects', 'Enter marks', 'Report cards', 'Fees & collection', 'Announcements', 'Homework', 'UDISE+ export', 'School calendar', 'Class routine', 'Syllabus', 'Birthdays', 'Hall tickets', 'Certificates', 'Documents', 'Late fees', 'Expenses & budget', 'Payroll', 'School website', 'Admission enquiries'],
@@ -12,62 +14,22 @@ const MODULES = {
   parent: ['Child attendance', 'Child marks', 'Fees & receipts', 'Homework', 'Announcements', 'Class routine', 'Syllabus', 'School calendar', 'Hall tickets', 'Documents'],
 }
 
-const LINKS = {
-  Overview: '/overview',
-  Students: '/students',
-  'Classes & sections': '/classes',
-  Attendance: '/attendance',
-  'My classes': '/my-classes',
-  'Mark attendance': '/attendance',
-  'My attendance': '/my-attendance',
-  'Child attendance': '/my-attendance',
-  'Exams & subjects': '/exams',
-  'Enter marks': '/marks',
-  'Report cards': '/report-cards',
-  'My marks': '/my-marks',
-  'Child marks': '/my-marks',
-  'Fees & collection': '/fees',
-  'UDISE+ export': '/udise',
-  Teachers: '/teachers',
-  'User accounts': '/users',
-  'My fees': '/my-fees',
-  Announcements: '/announcements',
-  Homework: '/homework',
-  'Fees & receipts': '/my-fees',
-  'School calendar': '/calendar',
-  'Class routine': '/routine',
-  'My timetable': '/routine',
-  Syllabus: '/syllabus',
-  Birthdays: '/birthdays',
-  'Hall tickets': '/hall-tickets',
-  Certificates: '/certificates',
-  Documents: '/documents',
-  'Late fees': '/late-fees',
-  'Expenses & budget': '/expenses',
-  Payroll: '/payroll',
-  'School website': '/site-settings',
-  'Admission enquiries': '/enquiries',
-  'My salary slips': '/my-salary',
-}
-
 export default function Dashboard() {
-  const { profile, signOut } = useAuth()
-  const { t } = useI18n()
+  const { profile } = useAuth()
+  const { t, lang } = useI18n()
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const first = (profile?.full_name || '').trim().split(/\s+/)[0]
+  const today = new Date().toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
+  const mods = (MODULES[profile?.role] || []).filter((m) => META[m])
+  const groups = GROUP_ORDER.map((g) => [g, mods.filter((m) => META[m].group === g)]).filter(([, list]) => list.length > 0)
 
   return (
     <div className="min-h-screen">
-      <header className="bg-board text-chalk px-6 py-4 flex items-center justify-between">
-        <span className="font-display text-xl font-bold">SchoolSync</span>
-        <div className="flex items-center gap-4 text-sm">
-          <LangToggle />
-          <span>{profile?.full_name || t('User')}{profile?.role ? ` (${t(profile.role)})` : ''}</span>
-          <button onClick={signOut} className="underline underline-offset-4">{t('Sign out')}</button>
-        </div>
-      </header>
-
-      <main className="max-w-5xl mx-auto p-6 md:p-10">
+      <AppHeader />
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8">
         {!profile ? (
-          <div className="border border-mark rounded-md p-5">
+          <div className="bg-white border border-mark rounded-2xl p-5">
             <h2 className="font-semibold text-mark">{t('No profile found for this account')}</h2>
             <p className="text-sm mt-1 text-muted">
               Add a row for this user in the ss_profiles table (see docs/PROGRESS.md, "First admin"), then refresh.
@@ -75,28 +37,38 @@ export default function Dashboard() {
           </div>
         ) : (
           <>
-            <h1 className="font-display text-3xl font-semibold">
-              {profile.ss_schools?.name || t('Your school')}
-            </h1>
-            <p className="text-muted mt-1">{t('Your modules')}</p>
+            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-board via-[#4a55e6] to-grape text-white">
+              <div className="p-6 md:p-10 md:pr-[46%] relative z-[1]">
+                <p className="text-white/80 text-sm">{today}</p>
+                <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight mt-1">{t(greeting)}{first ? `, ${first}` : ''}</h1>
+                <p className="mt-2 text-lg text-white/90">{profile.ss_schools?.name || t('Your school')}</p>
+                <p className="mt-1 text-white/75 text-sm">{t('Pick a module below to get started.')}</p>
+              </div>
+              <HeroScene fill className="hidden md:block absolute right-0 bottom-0 h-full w-[48%]" />
+            </section>
 
-            <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {(MODULES[profile.role] || []).map((m) => (
-                <li key={m}>
-                  {LINKS[m] ? (
-                    <Link to={LINKS[m]} className="block bg-white border border-line hover:border-board rounded-md p-5">
-                      <h3 className="font-medium">{t(m)}</h3>
-                      <p className="text-sm text-board mt-1">{t('Open')}</p>
-                    </Link>
-                  ) : (
-                    <div className="bg-white border border-line rounded-md p-5">
-                      <h3 className="font-medium">{t(m)}</h3>
-                      <p className="text-sm text-muted mt-1">{t('Coming soon')}</p>
-                    </div>
-                  )}
-                </li>
+            <div className="mt-10 space-y-10">
+              {groups.map(([g, list]) => (
+                <section key={g} aria-labelledby={`g-${g}`}>
+                  <h2 id={`g-${g}`} className="font-display text-2xl font-bold flex items-center gap-2.5">
+                    <span aria-hidden="true" className={`h-6 w-1.5 rounded-full ${BAR[GROUP_TONE[g]]}`} />{t(g)}
+                  </h2>
+                  <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {list.map((m) => {
+                      const { icon: Icon, tone, to } = META[m]
+                      return (
+                        <li key={m}>
+                          <Link to={to} className="group h-full flex flex-col gap-3 bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-board/40 transition">
+                            <span className={`size-12 rounded-2xl grid place-items-center ${TONES[tone]}`}><Icon size={26} strokeWidth={2.2} aria-hidden="true" /></span>
+                            <span className="font-semibold leading-snug">{t(m)}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </>
         )}
       </main>

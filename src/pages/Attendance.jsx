@@ -82,14 +82,14 @@ export default function Attendance() {
   return (
     <Layout title="Mark attendance">
       <div className="flex flex-wrap gap-3 mb-5">
-        <select value={sectionId} onChange={(e) => setSectionId(e.target.value)} className="border border-line rounded-md px-3 py-2 bg-white">
+        <select value={sectionId} onChange={(e) => setSectionId(e.target.value)} className="border border-line rounded-xl px-3 py-2 bg-white">
           {sections.length === 0 && <option value="">{t('No sections yet')}</option>}
           {sections.map((s) => <option key={s.id} value={s.id}>{`${s.ss_classes?.name || ''} ${s.name}`.trim()}</option>)}
         </select>
         <input type="date" value={date} max={today()} onChange={(e) => e.target.value && setDate(e.target.value)}
-          className="border border-line rounded-md px-3 py-2 bg-white" />
+          className="border border-line rounded-xl px-3 py-2 bg-white" />
         <button onClick={() => setMarks(Object.fromEntries(students.map((s) => [s.id, 'present'])))}
-          className="border border-board text-board rounded-md px-4 py-2">{t('Mark all present')}</button>
+          className="border border-board text-board rounded-xl px-4 py-2">{t('Mark all present')}</button>
       </div>
 
       {sections.length === 0 && <p className="text-muted">{t('Create classes and sections first (Classes & sections), then add students.')}</p>}
@@ -100,7 +100,7 @@ export default function Attendance() {
           <p className="text-sm text-muted mb-3">
             {students.length} {t('students')}: {counts.present} {t('present')}, {counts.absent} {t('absent')}, {counts.late} {t('late')}, {counts.leave} {t('on leave')}
           </p>
-          <ul className="bg-white border border-line rounded-md divide-y divide-line">
+          <ul className="bg-white border border-line rounded-2xl shadow-sm divide-y divide-line">
             {students.map((s) => (
               <li key={s.id} className="p-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -111,7 +111,7 @@ export default function Attendance() {
                   {STATUSES.map((st) => (
                     <button key={st.key} onClick={() => setMarks({ ...marks, [s.id]: st.key })}
                       aria-pressed={marks[s.id] === st.key}
-                      className={`px-3 py-1.5 rounded-md border text-sm ${marks[s.id] === st.key ? st.on : 'bg-white border-line text-ink'}`}>
+                      className={`px-3 py-1.5 rounded-xl border text-sm ${marks[s.id] === st.key ? st.on : 'bg-white border-line text-ink'}`}>
                       {t(st.label)}
                     </button>
                   ))}
@@ -120,7 +120,7 @@ export default function Attendance() {
             ))}
           </ul>
           {msg.text && <p className={`mt-4 text-sm ${msg.bad ? 'text-mark' : 'text-board'}`}>{msg.text}</p>}
-          <button onClick={save} disabled={busy} className="mt-4 bg-board hover:bg-board-dark text-chalk rounded-md px-6 py-2.5 font-medium disabled:opacity-60">
+          <button onClick={save} disabled={busy} className="mt-4 bg-board hover:bg-board-dark text-chalk rounded-xl px-6 py-2.5 font-medium disabled:opacity-60">
             {busy ? t('Saving…') : t('Save attendance')}
           </button>
         </>

@@ -7,7 +7,7 @@ import { useI18n } from '../lib/i18n.jsx'
 import { niceDate, today } from '../lib/dates.js'
 import { inr } from '../lib/fees.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 export const CATEGORIES = ['Salaries', 'Utilities', 'Maintenance', 'Stationery', 'Events', 'Transport', 'Other']
 const fyOf = (d = new Date()) => (d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1)
 
@@ -81,18 +81,18 @@ export default function Expenses() {
     <Layout title="Expenses & budget">
       {error && <p className="text-mark text-sm mb-4">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 mb-5">
-        <select value={fy} onChange={(e) => setFy(Number(e.target.value))} aria-label={t('Financial year')} className="border border-line rounded-md px-3 py-2 bg-white">
+        <select value={fy} onChange={(e) => setFy(Number(e.target.value))} aria-label={t('Financial year')} className="border border-line rounded-xl px-3 py-2 bg-white">
           {years.map((y) => <option key={y} value={y}>{t('FY')} {y}-{String((y + 1) % 100).padStart(2, '0')} ({t('Apr to Mar')})</option>)}
         </select>
-        {canAdd && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium">{t('Add expense')}</button>}
+        {canAdd && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium">{t('Add expense')}</button>}
       </div>
       {!expenses && <p className="text-muted">{t('Loading…')}</p>}
       {expenses && (
         <>
           <div className="grid sm:grid-cols-3 gap-3 mb-6">
-            <div className="bg-white border border-line rounded-md p-4"><p className="text-xs text-muted">{t('Fees collected')}</p><p className="text-xl font-semibold">{inr(collected)}</p></div>
-            <div className="bg-white border border-line rounded-md p-4"><p className="text-xs text-muted">{t('Expenses')}{totalBudget ? ` (${t('budget')} ${inr(totalBudget)})` : ''}</p><p className="text-xl font-semibold">{inr(totalSpent)}</p></div>
-            <div className="bg-white border border-line rounded-md p-4"><p className="text-xs text-muted">{t('Collected minus expenses')}</p><p className={`text-xl font-semibold ${net < 0 ? 'text-mark' : ''}`}>{inr(net)}</p></div>
+            <div className="bg-white border border-line rounded-2xl shadow-sm p-4"><p className="text-xs text-muted">{t('Fees collected')}</p><p className="text-xl font-semibold">{inr(collected)}</p></div>
+            <div className="bg-white border border-line rounded-2xl shadow-sm p-4"><p className="text-xs text-muted">{t('Expenses')}{totalBudget ? ` (${t('budget')} ${inr(totalBudget)})` : ''}</p><p className="text-xl font-semibold">{inr(totalSpent)}</p></div>
+            <div className="bg-white border border-line rounded-2xl shadow-sm p-4"><p className="text-xs text-muted">{t('Collected minus expenses')}</p><p className={`text-xl font-semibold ${net < 0 ? 'text-mark' : ''}`}>{inr(net)}</p></div>
           </div>
 
           <h2 className="font-display text-xl font-semibold mb-2">{t('Budget by category')}</h2>
@@ -120,18 +120,18 @@ export default function Expenses() {
               </tbody>
             </table>
           </div>
-          {isAdmin && <button disabled={busy} onClick={saveBudgets} className="mb-8 border border-board text-board rounded-md px-4 py-2 text-sm disabled:opacity-60">{t('Save budgets')}</button>}
+          {isAdmin && <button disabled={busy} onClick={saveBudgets} className="mb-8 border border-board text-board rounded-xl px-4 py-2 text-sm disabled:opacity-60">{t('Save budgets')}</button>}
 
           <div className="flex flex-wrap items-center gap-3 mb-3 mt-4">
             <h2 className="font-display text-xl font-semibold">{t('Expenses')}</h2>
-            <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('Category')} className="border border-line rounded-md px-3 py-2 bg-white text-sm">
+            <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('Category')} className="border border-line rounded-xl px-3 py-2 bg-white text-sm">
               <option value="all">{t('All categories')}</option>
               {cats.map((c) => <option key={c} value={c}>{t(c)}</option>)}
             </select>
           </div>
           <ul className="space-y-2">
             {shown.map((x) => (
-              <li key={x.id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <li key={x.id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div>
                   <p className="font-medium">{x.description || t(x.category)}</p>
                   <p className="text-xs text-muted">{[t(x.category), x.paid_to, niceDate(x.spent_on)].filter(Boolean).join(' · ')}</p>
@@ -189,7 +189,7 @@ function AddModal({ schoolId, onClose, onDone }) {
           <label className="block text-sm">{t('Amount (₹)')}<input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className={input} /></label>
         </div>
         {error && <p className="text-mark text-sm">{error}</p>}
-        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-md py-2.5 font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Add expense')}</button>
+        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-xl py-2.5 font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Add expense')}</button>
       </form>
     </Modal>
   )

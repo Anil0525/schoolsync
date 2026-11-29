@@ -7,7 +7,7 @@ import { useI18n } from '../lib/i18n.jsx'
 import { niceDate, today } from '../lib/dates.js'
 import { monthWeeks, eventsOn, DAYS } from '../lib/cal.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const KINDS = ['holiday', 'event', 'exam']
 const kindStyle = { holiday: 'border-mark text-mark', event: 'border-board text-board', exam: 'border-ink text-ink' }
 const kindLabel = { holiday: 'Holiday', event: 'Event', exam: 'Exam' }
@@ -49,10 +49,10 @@ export default function Calendar() {
     <Layout title="School calendar">
       {error && <p className="text-mark text-sm mb-4">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 mb-4">
-        <button onClick={() => move(-1)} className="border border-line rounded-md px-3 py-2 bg-white text-sm">{t('Previous month')}</button>
+        <button onClick={() => move(-1)} className="border border-line rounded-xl px-3 py-2 bg-white text-sm">{t('Previous month')}</button>
         <h2 className="font-display text-xl font-semibold min-w-40 text-center">{monthName}</h2>
-        <button onClick={() => move(1)} className="border border-line rounded-md px-3 py-2 bg-white text-sm">{t('Next month')}</button>
-        {canEdit && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium">{t('Add event')}</button>}
+        <button onClick={() => move(1)} className="border border-line rounded-xl px-3 py-2 bg-white text-sm">{t('Next month')}</button>
+        {canEdit && <button onClick={() => setOpen(true)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium">{t('Add event')}</button>}
       </div>
       {!events && <p className="text-muted">{t('Loading…')}</p>}
       {events && (
@@ -86,7 +86,7 @@ export default function Calendar() {
           <h2 className="font-display text-xl font-semibold mt-8 mb-2">{t('This month')}</h2>
           <ul className="space-y-2">
             {inMonth.map((e) => (
-              <li key={e.id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-start justify-between gap-2">
+              <li key={e.id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-medium">{e.title} <span className={`border rounded-full px-2 py-0.5 text-xs ml-1 ${kindStyle[e.kind]}`}>{t(kindLabel[e.kind])}</span></p>
                   <p className="text-xs text-muted">{e.start_date === e.end_date ? niceDate(e.start_date) : `${niceDate(e.start_date)} – ${niceDate(e.end_date)}`}</p>
@@ -142,7 +142,7 @@ function NewModal({ schoolId, onClose, onDone }) {
         </div>
         <label className="block text-sm">{t('Note (optional)')}<textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className={input} /></label>
         {error && <p className="text-mark text-sm">{error}</p>}
-        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-md py-2.5 font-medium disabled:opacity-60">
+        <button disabled={busy} className="w-full bg-board hover:bg-board-dark text-chalk rounded-xl py-2.5 font-medium disabled:opacity-60">
           {busy ? t('Saving…') : t('Add event')}
         </button>
       </form>

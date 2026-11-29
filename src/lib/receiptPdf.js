@@ -12,7 +12,7 @@ export async function downloadReceipt(d) {
   const w = doc.internal.pageSize.getWidth()
   doc.setFontSize(20); put(doc, d.school || 'School', w / 2, 22, { align: 'center' }, 'bold')
   doc.setFontSize(13); put(doc, 'Fee Receipt', w / 2, 31, { align: 'center' }, 'bold')
-  doc.setDrawColor(31, 77, 63).setLineWidth(0.6).line(15, 35, w - 15, 35)
+  doc.setDrawColor(47, 75, 216).setLineWidth(0.6).line(15, 35, w - 15, 35)
 
   const date = new Date(d.paidAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
   doc.setFontSize(11)
@@ -28,7 +28,7 @@ export async function downloadReceipt(d) {
     head: [['Description', 'Mode', 'Amount']],
     body: [[d.title, mode, rs(d.amount)]],
     theme: 'grid',
-    headStyles: { fillColor: [31, 77, 63] },
+    headStyles: { fillColor: [47, 75, 216] },
     styles: { fontSize: 11 },
     columnStyles: { 2: { halign: 'right' } },
     didParseCell: teluguCellHook,

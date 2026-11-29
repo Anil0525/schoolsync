@@ -58,7 +58,7 @@ export default function MyMarks() {
       {blocks && blocks.length === 0 && <p className="text-muted">{t('No student is linked to this account yet.')}</p>}
       <div className="space-y-6">
         {(blocks || []).map(({ kid, className, attendancePct, examBlocks }) => (
-          <section key={kid.id} className="bg-white border border-line rounded-md p-5">
+          <section key={kid.id} className="bg-white border border-line rounded-2xl shadow-sm p-5">
             <h2 className="font-display text-xl font-semibold">{kid.full_name}</h2>
             <p className="text-sm text-muted">{className || t('Class not assigned')} · {t('Adm. no')} {kid.admission_no}</p>
             {examBlocks.length === 0 && <p className="mt-4 text-muted text-sm">{t('No results published yet.')}</p>}

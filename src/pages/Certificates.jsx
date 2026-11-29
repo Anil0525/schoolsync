@@ -6,7 +6,7 @@ import { useI18n } from '../lib/i18n.jsx'
 import { niceDate, today } from '../lib/dates.js'
 import { downloadCertificate, CERT_TITLE } from '../lib/certificatePdf.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const TYPES = ['bonafide', 'character', 'transfer', 'experience']
 
 function academicYear() {
@@ -87,7 +87,7 @@ export default function Certificates() {
   return (
     <Layout title="Certificates">
       {error && <p className="text-mark text-sm mb-4">{error}</p>}
-      <form onSubmit={issue} className="bg-white border border-line rounded-md p-4 max-w-xl space-y-3 mb-8">
+      <form onSubmit={issue} className="bg-white border border-line rounded-2xl shadow-sm p-4 max-w-xl space-y-3 mb-8">
         <h2 className="font-display text-lg font-semibold">{t('Issue a certificate')}</h2>
         <label className="block text-sm">{t('Certificate type')}
           <select value={type} onChange={(e) => { setType(e.target.value); setStudentId('') }} className={input}>
@@ -149,20 +149,20 @@ export default function Certificates() {
             )}
           </>
         )}
-        <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60">
+        <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60">
           {busy ? t('Please wait…') : t('Issue and download PDF')}
         </button>
         <p className="text-xs text-muted">{t('Each certificate gets the next number automatically (for example TC/2026/0001) and is saved in the register.')}</p>
       </form>
 
       <h2 className="font-display text-xl font-semibold mb-2">{t('Certificate register')}</h2>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search by name or number')} aria-label={t('Search by name or number')} className="border border-line rounded-md px-3 py-2 bg-white w-full max-w-sm mb-3" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search by name or number')} aria-label={t('Search by name or number')} className="border border-line rounded-xl px-3 py-2 bg-white w-full max-w-sm mb-3" />
       {!register && <p className="text-muted">{t('Loading…')}</p>}
       <ul className="space-y-2">
         {shown.map((r) => (
-          <li key={r.id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <li key={r.id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
             <span><span className="font-medium">{r.cert_no}</span> · {r.person_name} · {t(CERT_TITLE[r.cert_type])} · {niceDate(r.issued_on)}</span>
-            <button onClick={() => downloadCertificate(r, school)} className="border border-board text-board rounded-md px-3 py-1.5 text-xs">{t('Download again')}</button>
+            <button onClick={() => downloadCertificate(r, school)} className="border border-board text-board rounded-xl px-3 py-1.5 text-xs">{t('Download again')}</button>
           </li>
         ))}
         {register && shown.length === 0 && <li className="text-muted text-sm">{t('No certificates issued yet.')}</li>}

@@ -6,7 +6,7 @@ import { useI18n } from '../lib/i18n.jsx'
 import { niceDate, today } from '../lib/dates.js'
 import { downloadHallTickets } from '../lib/hallTicketPdf.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const fmtTime = (hhmm) => {
   if (!hhmm) return ''
   const [h, m] = hhmm.split(':').map(Number)
@@ -91,14 +91,14 @@ export default function HallTickets() {
           {students.map((s) => {
             const ttls = titlesFor(s.ss_sections?.class_id)
             return (
-              <div key={s.id} className="bg-white border border-line rounded-md p-4">
+              <div key={s.id} className="bg-white border border-line rounded-2xl shadow-sm p-4">
                 <p className="font-medium">{s.full_name}</p>
                 <p className="text-xs text-muted mb-2">{`${s.ss_sections?.ss_classes?.name || ''} ${s.ss_sections?.name || ''}`.trim()}</p>
                 {ttls.length === 0 && <p className="text-sm text-muted">{t('No exam schedule has been published yet.')}</p>}
                 <div className="flex flex-wrap gap-2">
                   {ttls.map((ttl) => (
                     <button key={ttl} disabled={busy} onClick={() => download([s], ttl, `hall-ticket-${s.admission_no}.pdf`)}
-                      className="border border-board text-board rounded-md px-3 py-1.5 text-sm disabled:opacity-60">{t('Download')}: {ttl}</button>
+                      className="border border-board text-board rounded-xl px-3 py-1.5 text-sm disabled:opacity-60">{t('Download')}: {ttl}</button>
                   ))}
                 </div>
               </div>
@@ -110,17 +110,17 @@ export default function HallTickets() {
       {schedule && isStaff && (
         <>
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <select value={classId} onChange={(e) => setClassId(e.target.value)} aria-label={t('Class')} className="border border-line rounded-md px-3 py-2 bg-white">
+            <select value={classId} onChange={(e) => setClassId(e.target.value)} aria-label={t('Class')} className="border border-line rounded-xl px-3 py-2 bg-white">
               {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             {titles.length > 0 && (
-              <select value={activeTitle} onChange={(e) => setTitle(e.target.value)} aria-label={t('Exam')} className="border border-line rounded-md px-3 py-2 bg-white">
+              <select value={activeTitle} onChange={(e) => setTitle(e.target.value)} aria-label={t('Exam')} className="border border-line rounded-xl px-3 py-2 bg-white">
                 {titles.map((x) => <option key={x} value={x}>{x}</option>)}
               </select>
             )}
             {activeTitle && (
               <button disabled={busy} onClick={() => download(classStudents, activeTitle, `hall-tickets-${activeTitle.replace(/\s+/g, '-')}.pdf`)}
-                className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60">
+                className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60">
                 {busy ? t('Please wait…') : t('Download whole class (one PDF)')}
               </button>
             )}
@@ -133,7 +133,7 @@ export default function HallTickets() {
               <h2 className="font-display text-xl font-semibold mb-2">{t('Exam schedule')}: {activeTitle}</h2>
               <ul className="space-y-2">
                 {rowsFor(classId, activeTitle).map((r) => (
-                  <li key={r.id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <li key={r.id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span><span className="font-medium">{subById[r.subject_id]}</span> · {niceDate(r.exam_date)} ({dayName(r.exam_date)}) · {[fmtTime(r.start_time), fmtTime(r.end_time)].filter(Boolean).join(' - ')}</span>
                     {isAdmin && <button onClick={() => remove(r)} className="text-mark underline underline-offset-4 text-xs">{t('Delete')}</button>}
                   </li>
@@ -142,9 +142,9 @@ export default function HallTickets() {
               <h2 className="font-display text-xl font-semibold mt-6 mb-2">{t('Students')}</h2>
               <ul className="space-y-2">
                 {classStudents.map((s) => (
-                  <li key={s.id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <li key={s.id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span>{s.full_name} <span className="text-muted text-xs">({s.admission_no})</span></span>
-                    <button disabled={busy} onClick={() => download([s], activeTitle, `hall-ticket-${s.admission_no}.pdf`)} className="border border-board text-board rounded-md px-3 py-1.5 text-xs disabled:opacity-60">{t('Download')}</button>
+                    <button disabled={busy} onClick={() => download([s], activeTitle, `hall-ticket-${s.admission_no}.pdf`)} className="border border-board text-board rounded-xl px-3 py-1.5 text-xs disabled:opacity-60">{t('Download')}</button>
                   </li>
                 ))}
                 {classStudents.length === 0 && <li className="text-muted text-sm">{t('No students found for this selection.')}</li>}
@@ -185,7 +185,7 @@ function AddRow({ classId, schoolId, subjects, titles, defaultTitle, onDone }) {
   }
 
   return (
-    <form onSubmit={submit} className="bg-white border border-line rounded-md p-4 max-w-xl space-y-3">
+    <form onSubmit={submit} className="bg-white border border-line rounded-2xl shadow-sm p-4 max-w-xl space-y-3">
       <h2 className="font-display text-lg font-semibold">{t('Add to exam schedule')}</h2>
       <label className="block text-sm">{t('Exam name')}
         <input list="exam-titles" value={ttl} onChange={(e) => setTtl(e.target.value)} placeholder="Unit Test 1" className={input} />
@@ -204,7 +204,7 @@ function AddRow({ classId, schoolId, subjects, titles, defaultTitle, onDone }) {
       </div>
       <p className="text-xs text-muted">{t('Adding the same subject again for this exam updates its date and time.')}</p>
       {error && <p className="text-mark text-sm">{error}</p>}
-      <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Add')}</button>
+      <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Add')}</button>
     </form>
   )
 }

@@ -6,7 +6,7 @@ import { useI18n } from '../lib/i18n.jsx'
 import { niceDate } from '../lib/dates.js'
 import { inr, classLabel } from '../lib/fees.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white w-full mt-1'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white w-full mt-1'
 const DEFAULTS = { enabled: true, mode: 'per_day', rate: 5, grace_days: 0, max_amount: '' }
 
 export default function LateFees() {
@@ -91,11 +91,11 @@ export default function LateFees() {
       {error && <p className="text-mark text-sm mb-4">{error}</p>}
       {msg && <p className="text-board text-sm mb-4">{msg}</p>}
 
-      <form onSubmit={saveCfg} className="bg-white border border-line rounded-md p-4 max-w-xl mb-8 space-y-3">
+      <form onSubmit={saveCfg} className="bg-white border border-line rounded-2xl shadow-sm p-4 max-w-xl mb-8 space-y-3">
         <h2 className="font-display text-lg font-semibold">{t('Late fee rules')}</h2>
         {!hasCfg && <p className="text-sm text-muted">{t('No rules saved yet. Late fees stay off until the admin saves the rules.')}</p>}
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={cfg.enabled} disabled={!isAdmin} onChange={(e) => setCfg({ ...cfg, enabled: e.target.checked })} className="size-4 accent-[#1f4d3f]" />
+          <input type="checkbox" checked={cfg.enabled} disabled={!isAdmin} onChange={(e) => setCfg({ ...cfg, enabled: e.target.checked })} className="size-4 accent-[#2f4bd8]" />
           {t('Charge late fees')}
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -116,14 +116,14 @@ export default function LateFees() {
           </label>
         </div>
         <p className="text-xs text-muted">{t('The late fee is charged once per fee, on the balance still unpaid. Percent mode counts every started 30 days as one month.')}</p>
-        {isAdmin && <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60">{t('Save rules')}</button>}
+        {isAdmin && <button disabled={busy} className="bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60">{t('Save rules')}</button>}
       </form>
 
       <div className="flex flex-wrap items-center gap-3 mb-3">
         <h2 className="font-display text-xl font-semibold">{t('Overdue fees with a late fee')}</h2>
         {rows.length > 0 && <span className="text-sm text-muted">{rows.length} · {inr(total)}</span>}
         {canApply && rows.length > 0 && (
-          <button disabled={busy} onClick={() => apply(rows)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60">
+          <button disabled={busy} onClick={() => apply(rows)} className="ml-auto bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60">
             {busy ? t('Please wait…') : t('Add late fee to all')}
           </button>
         )}
@@ -131,14 +131,14 @@ export default function LateFees() {
       {!preview && <p className="text-muted">{t('Loading…')}</p>}
       <ul className="space-y-2">
         {rows.map((r) => (
-          <li key={r.fee_id} className="bg-white border border-line rounded-md p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <li key={r.fee_id} className="bg-white border border-line rounded-2xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
             <div>
               <p className="font-medium">{r.student.full_name} <span className="text-xs text-muted">({classLabel(r.student)})</span></p>
               <p className="text-xs text-muted">{r.fee.title} · {t('Due')} {niceDate(r.fee.due_date)} · {t('Balance')} {inr(r.balance)} · {r.days_late} {t('days late')}</p>
             </div>
             <div className="flex items-center gap-3">
               <span className="font-medium text-mark">{inr(r.late_fee)}</span>
-              {canApply && <button disabled={busy} onClick={() => apply([r])} className="border border-board text-board rounded-md px-3 py-1.5 text-xs disabled:opacity-60">{t('Add late fee')}</button>}
+              {canApply && <button disabled={busy} onClick={() => apply([r])} className="border border-board text-board rounded-xl px-3 py-1.5 text-xs disabled:opacity-60">{t('Add late fee')}</button>}
             </div>
           </li>
         ))}

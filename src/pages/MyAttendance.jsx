@@ -50,7 +50,7 @@ export default function MyAttendance() {
   return (
     <Layout title={profile?.role === 'parent' ? 'Child attendance' : 'My attendance'}>
       {alerts.map((a) => (
-        <p key={a.id} role="status" className="border border-board bg-white rounded-md p-3 mb-3 text-sm">Just now: {a.text}</p>
+        <p key={a.id} role="status" className="border border-board bg-white rounded-xl p-3 mb-3 text-sm">Just now: {a.text}</p>
       ))}
 
       {kids.length === 0 && <p className="text-muted">{t('No student is linked to this account yet. Ask the school office to link one.')}</p>}
@@ -61,7 +61,7 @@ export default function MyAttendance() {
           const attended = mine.filter((r) => r.status === 'present' || r.status === 'late').length
           const pct = mine.length ? Math.round((attended / mine.length) * 100) : null
           return (
-            <section key={k.id} className="bg-white border border-line rounded-md p-5">
+            <section key={k.id} className="bg-white border border-line rounded-2xl shadow-sm p-5">
               <h2 className="font-display text-xl font-semibold">{k.full_name}</h2>
               <p className="text-sm text-muted">
                 {`${k.ss_sections?.ss_classes?.name || ''} ${k.ss_sections?.name || ''}`.trim() || t('Class not assigned')} · {t('Adm. no')} {k.admission_no}

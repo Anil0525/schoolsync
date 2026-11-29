@@ -10,8 +10,8 @@ import { inr, METHODS, METHOD_LABEL, STATUS, summarize, classLabel, receiptData 
 import { downloadReceipt } from '../lib/receiptPdf.js'
 import { waNumber, reminderText, waLink } from '../lib/reminder.js'
 
-const input = 'border border-line rounded-md px-3 py-2 bg-white'
-const btn = 'bg-board hover:bg-board-dark text-chalk rounded-md px-4 py-2 text-sm font-medium disabled:opacity-60'
+const input = 'border border-line rounded-xl px-3 py-2 bg-white'
+const btn = 'bg-board hover:bg-board-dark text-chalk rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60'
 
 export default function Fees() {
   const { profile } = useAuth()
@@ -111,7 +111,7 @@ export default function Fees() {
 
       <div className="grid sm:grid-cols-4 gap-3 mb-6">
         {[['Billed', inr(billed)], ['Collected', inr(collected)], ['Outstanding', inr(billed - collected)], ['Overdue', inr(overdue)]].map(([k, v]) => (
-          <div key={k} className="bg-white border border-line rounded-md p-4">
+          <div key={k} className="bg-white border border-line rounded-2xl shadow-sm p-4">
             <p className="text-sm text-muted">{t(k)}</p>
             <p className={`font-display text-2xl font-semibold ${k === 'Overdue' && overdue > 0 ? 'text-mark' : ''}`}>{v}</p>
           </div>
@@ -131,7 +131,7 @@ export default function Fees() {
         <button onClick={() => setAddOpen(true)} className={`${btn} ml-auto`}>{t('Add fee')}</button>
       </div>
 
-      <div className="bg-white border border-line rounded-md overflow-x-auto">
+      <div className="bg-white border border-line rounded-2xl shadow-sm overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left text-muted border-b border-line">
             <tr>
@@ -375,7 +375,7 @@ function RemindModal({ row, parents, school, onClose }) {
         {number && (
           <a href={waLink(number, text)} target="_blank" rel="noreferrer" className={btn}>{t('Open WhatsApp')}</a>
         )}
-        <button onClick={copy} className="border border-board text-board rounded-md px-4 py-2 text-sm">{copied ? t('Copied') : t('Copy message')}</button>
+        <button onClick={copy} className="border border-board text-board rounded-xl px-4 py-2 text-sm">{copied ? t('Copied') : t('Copy message')}</button>
       </div>
     </Modal>
   )

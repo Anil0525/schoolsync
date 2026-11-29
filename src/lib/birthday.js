@@ -34,21 +34,21 @@ export function wishText(name, school, lang) {
 
 // Draws a 1080x1080 wish card and returns a PNG blob
 export async function wishCardBlob({ name, classLabel, school, lang }) {
-  try { await Promise.all([document.fonts.load('600 60px "Hind Guntur"'), document.fonts.load('700 60px "Source Serif 4"')]) } catch { /* fall back to system fonts */ }
+  try { await Promise.all([document.fonts.load('600 60px "Hind Guntur"'), document.fonts.load('700 60px "Baloo Tammudu 2"')]) } catch { /* fall back to system fonts */ }
   const W = 1080
   const c = document.createElement('canvas')
   c.width = W; c.height = W
   const g = c.getContext('2d')
   const grad = g.createLinearGradient(0, 0, W, W)
-  grad.addColorStop(0, '#1f4d3f'); grad.addColorStop(1, '#163a30')
+  grad.addColorStop(0, '#2f4bd8'); grad.addColorStop(1, '#8a5cf6')
   g.fillStyle = grad; g.fillRect(0, 0, W, W)
-  const dots = ['#f6f7f4', '#e8c468', '#c9372c', '#8fc7b0']
+  const dots = ['#ffffff', '#ffc23d', '#ff7a59', '#38b6f5']
   for (let i = 0; i < 46; i++) {
     g.fillStyle = dots[i % dots.length]; g.globalAlpha = 0.5
     g.beginPath(); g.arc((i * 337) % W, (i * 211 + 60) % W, 6 + (i % 4) * 3, 0, Math.PI * 2); g.fill()
   }
   g.globalAlpha = 1
-  g.fillStyle = '#f6f7f4'
+  g.fillStyle = '#ffffff'
   g.beginPath(); g.roundRect(90, 190, W - 180, W - 380, 36); g.fill()
 
   g.textAlign = 'center'
@@ -56,13 +56,13 @@ export async function wishCardBlob({ name, classLabel, school, lang }) {
     let s = size
     do { g.font = `${weight} ${s}px ${family}`; s -= 2 } while (g.measureText(text).width > max && s > 24)
   }
-  g.fillStyle = '#1f4d3f'
-  fit(lang === 'te' ? 'పుట్టినరోజు శుభాకాంక్షలు!' : 'Happy Birthday!', 700, '"Source Serif 4", "Hind Guntur", serif', 92, W - 260)
+  g.fillStyle = '#2f4bd8'
+  fit(lang === 'te' ? 'పుట్టినరోజు శుభాకాంక్షలు!' : 'Happy Birthday!', 700, '"Baloo Tammudu 2", "Hind Guntur", sans-serif', 92, W - 260)
   g.fillText(lang === 'te' ? 'పుట్టినరోజు శుభాకాంక్షలు!' : 'Happy Birthday!', W / 2, 400)
-  g.fillStyle = '#1d2a26'
+  g.fillStyle = '#1c2243'
   fit(name, 600, '"Hind Guntur", sans-serif', 86, W - 260)
   g.fillText(name, W / 2, 560)
-  g.fillStyle = '#5f6d66'
+  g.fillStyle = '#5a6388'
   g.font = '500 44px "Hind Guntur", sans-serif'
   if (classLabel) g.fillText(classLabel, W / 2, 640)
   g.font = '500 40px "Hind Guntur", sans-serif'

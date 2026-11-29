@@ -6,7 +6,7 @@ import { useAuth } from '../hooks/useAuth.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { parseCsv } from '../lib/csv.js'
 
-const sel = 'border border-line rounded-md px-3 py-2 bg-white'
+const sel = 'border border-line rounded-xl px-3 py-2 bg-white'
 
 export default function MarksEntry() {
   const { profile } = useAuth()
@@ -107,24 +107,24 @@ export default function MarksEntry() {
         <select value={examId} onChange={(e) => setExamId(e.target.value)} className={sel} aria-label={t('Exam')}>{exams.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
         <select value={sectionId} onChange={(e) => setSectionId(e.target.value)} className={sel} aria-label={t('Class')}>{sections.map((s) => <option key={s.id} value={s.id}>{`${s.ss_classes?.name || ''} ${s.name}`.trim()}</option>)}</select>
         <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={sel} aria-label={t('Subject')}>{subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-        <button onClick={() => fileRef.current.click()} className="border border-board text-board rounded-md px-4 py-2">{t('Fill from CSV')}</button>
+        <button onClick={() => fileRef.current.click()} className="border border-board text-board rounded-xl px-4 py-2">{t('Fill from CSV')}</button>
         <input ref={fileRef} type="file" accept=".csv" onChange={onCsv} className="hidden" />
       </div>
       {exam && <p className="text-sm text-muted mb-3">{t('Maximum marks')}: {exam.max_marks}. {t('CSV columns: admission_no, marks. Leave blank if absent.')}</p>}
 
       {students.length > 0 && (
         <>
-          <ul className="bg-white border border-line rounded-md divide-y divide-line">
+          <ul className="bg-white border border-line rounded-2xl shadow-sm divide-y divide-line">
             {students.map((s) => (
               <li key={s.id} className="p-3 flex items-center justify-between gap-3">
                 <div><p className="font-medium">{s.full_name}</p><p className="text-xs text-muted">{t('Adm. no')} {s.admission_no}</p></div>
                 <input type="number" min="0" max={exam?.max_marks} step="0.5" value={vals[s.id] ?? ''} aria-label={`${t('Marks for')} ${s.full_name}`}
-                  onChange={(e) => setVals({ ...vals, [s.id]: e.target.value })} className="border border-line rounded-md px-3 py-1.5 w-24 text-right bg-white" />
+                  onChange={(e) => setVals({ ...vals, [s.id]: e.target.value })} className="border border-line rounded-xl px-3 py-1.5 w-24 text-right bg-white" />
               </li>
             ))}
           </ul>
           {msg.text && <p className={`mt-4 text-sm ${msg.bad ? 'text-mark' : 'text-board'}`}>{msg.text}</p>}
-          <button onClick={save} disabled={busy} className="mt-4 bg-board hover:bg-board-dark text-chalk rounded-md px-6 py-2.5 font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Save marks')}</button>
+          <button onClick={save} disabled={busy} className="mt-4 bg-board hover:bg-board-dark text-chalk rounded-xl px-6 py-2.5 font-medium disabled:opacity-60">{busy ? t('Saving…') : t('Save marks')}</button>
         </>
       )}
       {!missing && students.length === 0 && <p className="text-muted">{t('No active students in this class.')}</p>}

@@ -12,7 +12,7 @@ export async function downloadSalarySlip(slip, person, school) {
   const w = doc.internal.pageSize.getWidth()
   doc.setFontSize(20); put(doc, school || 'School', w / 2, 22, { align: 'center' }, 'bold')
   doc.setFontSize(13); put(doc, `Salary Slip: ${monthName(slip.month)}`, w / 2, 31, { align: 'center' }, 'bold')
-  doc.setDrawColor(31, 77, 63).setLineWidth(0.6).line(15, 35, w - 15, 35)
+  doc.setDrawColor(47, 75, 216).setLineWidth(0.6).line(15, 35, w - 15, 35)
 
   doc.setFontSize(11)
   put(doc, `Name: ${person.full_name || '-'}`, 15, 45)
@@ -37,7 +37,7 @@ export async function downloadSalarySlip(slip, person, school) {
     body,
     foot: [['Total earnings', rs(totalEarn), 'Total deductions', rs(totalDed)]],
     theme: 'grid',
-    headStyles: { fillColor: [31, 77, 63] },
+    headStyles: { fillColor: [47, 75, 216] },
     footStyles: { fillColor: [235, 238, 233], textColor: 20, fontStyle: 'bold' },
     styles: { fontSize: 10 },
     columnStyles: { 1: { halign: 'right' }, 3: { halign: 'right' } },

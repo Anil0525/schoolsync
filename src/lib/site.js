@@ -32,3 +32,16 @@ export async function submitEnquiry(f) {
   })
   return error ? error.message : ''
 }
+
+export const photoUrl = (path) => supabase.storage.from('ss-site').getPublicUrl(path).data.publicUrl
+
+// Phone photos are often 5 MB or more: shrink to at most 1600 px wide JPEG before uploading (the bucket limit is 3 MB)
+export async function resizeImage(file, maxWidth = 1600, quality = 0.85) {
+  const bmp = await createImageBitmap(file)
+  const scale = Math.min(1, maxWidth / bmp.width)
+  const c = document.createElement('canvas')
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale)
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
+  bmp.close?.()
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not read the image'))), 'image/jpeg', quality))
+}

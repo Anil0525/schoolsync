@@ -44,16 +44,16 @@ export default function Birthdays() {
   const soon = (list || []).filter((s) => s.inDays > 0)
 
   const row = (s) => (
-    <li key={s.id} className="bg-white border border-line rounded-md p-4">
+    <li key={s.id} className="bg-white border border-line rounded-2xl shadow-sm p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium">{s.full_name}</p>
           <p className="text-xs text-muted">{[classOf(s), `${t('Turns')} ${s.age}`, s.inDays === 0 ? t('Today') : `${niceDate(s.date)} (${s.inDays} ${t('days to go')})`].filter(Boolean).join(' · ')}</p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
-          <button disabled={!!busy} onClick={() => card(s, 'en')} className="border border-board text-board rounded-md px-3 py-1.5 disabled:opacity-60">{t('Card (English)')}</button>
-          <button disabled={!!busy} onClick={() => card(s, 'te')} className="border border-board text-board rounded-md px-3 py-1.5 disabled:opacity-60">{t('Card (Telugu)')}</button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(wishText(s.full_name, school, lang))}`} target="_blank" rel="noreferrer" className="border border-line rounded-md px-3 py-1.5">{t('Share on WhatsApp')}</a>
+          <button disabled={!!busy} onClick={() => card(s, 'en')} className="border border-board text-board rounded-xl px-3 py-1.5 disabled:opacity-60">{t('Card (English)')}</button>
+          <button disabled={!!busy} onClick={() => card(s, 'te')} className="border border-board text-board rounded-xl px-3 py-1.5 disabled:opacity-60">{t('Card (Telugu)')}</button>
+          <a href={`https://wa.me/?text=${encodeURIComponent(wishText(s.full_name, school, lang))}`} target="_blank" rel="noreferrer" className="border border-line rounded-xl px-3 py-1.5">{t('Share on WhatsApp')}</a>
         </div>
       </div>
     </li>

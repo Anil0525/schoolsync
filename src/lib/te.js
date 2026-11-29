@@ -338,4 +338,12 @@ export const te = {
   'Filter by status': 'స్థితి ప్రకారం ఫిల్టర్', All: 'అన్నీ', New: 'కొత్త', Contacted: 'సంప్రదించాము', 'Visited school': 'స్కూల్ సందర్శించారు', Admitted: 'చేరారు', Closed: 'ముగిసింది',
   Parent: 'తల్లిదండ్రులు', Received: 'అందిన తేదీ', Status: 'స్థితి', Notes: 'గమనికలు', 'Save note': 'గమనిక సేవ్ చేయి', 'No enquiries here yet.': 'ఇక్కడ ఇంకా ఎంక్వైరీలు లేవు.',
   'Select a class': 'తరగతి ఎంచుకోండి',
+  // new look
+  'Good morning': 'శుభోదయం', 'Good afternoon': 'శుభ మధ్యాహ్నం', 'Good evening': 'శుభ సాయంత్రం', 'Pick a module below to get started.': 'మొదలు పెట్టడానికి కింద ఒక మాడ్యూల్ ఎంచుకోండి.',
+  People: 'వ్యక్తులు', Learning: 'చదువు', 'Fees and money': 'ఫీజులు, డబ్బు', 'School life': 'స్కూల్ జీవితం', 'Admissions and website': 'అడ్మిషన్లు, వెబ్‌సైట్',
+  'Life at school': 'స్కూల్ జీవితం', 'Send an enquiry and the school will call you.': 'ఎంక్వైరీ పంపండి, స్కూల్ వారు మీకు కాల్ చేస్తారు.',
+  Photos: 'ఫోటోలు', 'The main photo is shown at the top of the website. Big photos are shrunk automatically.': 'ప్రధాన ఫోటో వెబ్‌సైట్ పైభాగంలో కనిపిస్తుంది. పెద్ద ఫోటోలు ఆటోమేటిక్‌గా చిన్నవి అవుతాయి.',
+  'You can keep up to': 'మీరు గరిష్టంగా ఉంచుకోగలరు', 'photos.': 'ఫోటోలు.', 'Choose image files only.': 'ఇమేజ్ ఫైల్స్ మాత్రమే ఎంచుకోండి.', 'Could not upload the photo.': 'ఫోటో అప్‌లోడ్ కాలేదు.', 'photos uploaded.': 'ఫోటోలు అప్‌లోడ్ అయ్యాయి.',
+  'Delete this photo?': 'ఈ ఫోటోను తొలగించాలా?', 'Choose photos to upload': 'అప్‌లోడ్ చేయడానికి ఫోటోలు ఎంచుకోండి', 'Caption (optional)': 'క్యాప్షన్ (ఐచ్ఛికం)', 'Main photo': 'ప్రధాన ఫోటో', 'Make main photo': 'ప్రధాన ఫోటోగా చేయి',
+  'No photos yet. Until you add one, a school drawing is shown instead.': 'ఇంకా ఫోటోలు లేవు. మీరు చేర్చే వరకు స్కూల్ బొమ్మ కనిపిస్తుంది.', Principal: 'ప్రిన్సిపాల్', Back: 'వెనుకకు',
 }
